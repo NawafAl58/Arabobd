@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# دليل أعطال السيارات OBD2
 
-## Getting Started
+دليل عربي مبني باستخدام Next.js App Router وTypeScript وTailwind CSS. يعرض الأكواد الموجودة في `data/obd-codes.json`، مع بحث فوري وفلاتر وصفحات تفاصيل مولدة مسبقًا وبيانات SEO.
 
-First, run the development server:
+## التشغيل
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+أنشئ إصدار الإنتاج واختبره باستخدام `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## بيانات الأكواد
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+أضف سجلات الأكواد إلى `data/obd-codes.json` كمصفوفة JSON. يحتوي كل سجل على `code` و`titleAr` و`titleEn` و`category` و`isManufacturerSpecific` و`brand` و`severity` و`canDrive` و`summary` و`symptoms` و`causes` و`diagnosisSteps` و`relatedCodes` و`keywords`. حقل `canDrive` نص توضيحي يظهر في تنبيه القيادة. الروابط الداخلية للأكواد ذات الصلة لا تُنشأ إلا عندما يكون الكود موجودًا في الملف.
 
-## Learn More
+## إعدادات النشر
 
-To learn more about Next.js, take a look at the following resources:
+النطاق الأساسي للبيانات الوصفية وملفات sitemap وrobots وروابط المشاركة معرّف في `lib/site.ts` على `https://arabobd.com`. عيّن `NEXT_PUBLIC_CONTACT_EMAIL` إلى بريد التواصل لعرضه في صفحة التواصل.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+تفعيل AdSense اختياري عبر `NEXT_PUBLIC_ADSENSE_ID`. بعد إنشاء الوحدات الإعلانية، أضف معرّفاتها إلى `NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID` و`NEXT_PUBLIC_ADSENSE_CODE_SUMMARY_SLOT_ID` و`NEXT_PUBLIC_ADSENSE_CODE_RELATED_SLOT_ID`. دون معرّف الناشر، تعرض الصفحات مساحات محجوزة خفيفة بدلًا من الإعلانات. يفضّل التحقق من إعدادات الموافقة والخصوصية المطلوبة قبل نشر الإعلانات.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+يحفظ الوضع الداكن/الفاتح وقائمة فحص كل كود محليًا في المتصفح. لا تُرسل هذه التفضيلات إلى الخادم.
