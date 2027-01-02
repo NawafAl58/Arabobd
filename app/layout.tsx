@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     shortcut: ["/icon.svg"],
   },
   title: {
-    default: "دليل أعطال السيارات | شرح أكواد OBD2 بالعربية",
-    template: "%s | دليل أعطال السيارات",
+    default: "ArabOBD | دليل أعطال السيارات وشرح أكواد OBD2 بالعربية",
+    template: "%s | ArabOBD — دليل أعطال السيارات",
   },
   description: "دليل عربي مبسط لمعرفة معاني أكواد أعطال السيارات OBD2 وأسبابها وأعراضها وخطوات تشخيصها.",
 };
@@ -33,14 +33,15 @@ const structuredData = {
     {
       "@type": "Person",
       "@id": "https://nawafalnazawi.me/#person",
-      name: "Nawaf Ahmed Alnazawi",
-      alternateName: "نواف أحمد النزاوي",
+      name: "Nawaf Ahmed Mohammed Alnazawi",
+      alternateName: "نواف أحمد محمد النزاوي",
       url: "https://nawafalnazawi.me",
     },
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "دليل أعطال السيارات OBD2",
+      name: "ArabOBD",
+      alternateName: "دليل أعطال السيارات OBD2",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -51,7 +52,8 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      name: "دليل أعطال السيارات",
+      name: "ArabOBD",
+      alternateName: "دليل أعطال السيارات",
       url: SITE_URL,
       inLanguage: "ar",
       author: { "@id": "https://nawafalnazawi.me/#person" },
