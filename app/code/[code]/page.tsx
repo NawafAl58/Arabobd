@@ -63,6 +63,7 @@ function ListSection({ title, items, ordered = false }: { title: string; items: 
 }
 
 function getFaqItems(item: OBDCode): CodeFaqItem[] {
+  if (item.faqs && item.faqs.length > 0) return item.faqs;
   const causes = item.causes.slice(0, 3).join("، ");
   const severityAdvice = item.severity === "high"
     ? "نظرًا لارتفاع درجة الخطورة، اتبع تنبيه القيادة وافحص السيارة لدى فني مختص."
@@ -207,6 +208,16 @@ export default async function CodeDetailPage({ params }: Props) {
         <ListSection title="الأسباب المحتملة" items={item.causes} ordered />
         <DiagnosisChecklist code={item.code} steps={item.diagnosisSteps} />
         <ListSection title="أخطاء شائعة تجنّبها" items={getCommonMistakes(item)} />
+        {item.costAr && item.costAr.length > 0 && (
+          <ListSection title="كم تكلفة الإصلاح في السعودية؟ (تقريبي)" items={item.costAr} />
+        )}
+        {item.mechanicScript && (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-7">
+            <h2 className="text-xl font-bold text-stone-900">ماذا تقول للميكانيكي؟</h2>
+            <blockquote className="mt-3 border-r-4 border-amber-400 pr-4 text-sm leading-8 text-stone-700">{item.mechanicScript}</blockquote>
+            <p className="mt-3 text-sm leading-7 text-stone-600">هذه الجمل توفّر عليك تغيير قطعة سليمة، لأنها تثبت أنك فاهم أن الكود يشير للإشارة، لا للحساس مباشرة.</p>
+          </section>
+        )}
         <CodeFaq code={item.code} items={faqItems} />
         <div className="no-print"><ShareCodeActions code={item} /></div>
         <ScannerRecommendation />

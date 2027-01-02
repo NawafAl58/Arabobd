@@ -17,6 +17,9 @@ export interface OBDCode {
   diagnosisSteps: string[];
   relatedCodes: string[];
   keywords: string[];
+  costAr?: string[];
+  mechanicScript?: string;
+  faqs?: { question: string; answer: string }[];
 }
 
 export interface CategorySummary {
