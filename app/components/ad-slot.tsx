@@ -16,8 +16,9 @@ export function AdSlot({ slotId = "", label = "مساحة إعلانية" }: { s
     window.adsbygoogle.push({});
   }, [slotId]);
 
-  if (ADSENSE_CLIENT_ID) {
-    return (
+  if (!ADSENSE_CLIENT_ID || !slotId) return null;
+
+  return (
       <div className="ad-slot my-6 min-h-24 overflow-hidden rounded-2xl border border-stone-200 bg-white/70 p-2 text-center" aria-label={label}>
         <ins
           className="adsbygoogle block min-h-20 w-full"
@@ -28,12 +29,5 @@ export function AdSlot({ slotId = "", label = "مساحة إعلانية" }: { s
           data-full-width-responsive="true"
         />
       </div>
-    );
-  }
-
-  return (
-    <div className="ad-slot my-5 flex min-h-16 items-center justify-center rounded-xl border border-dashed border-stone-200 bg-stone-50/70 px-4 py-3 text-center text-xs text-stone-500" aria-label={label}>
-      مساحة إعلانية اختيارية
-    </div>
   );
 }
