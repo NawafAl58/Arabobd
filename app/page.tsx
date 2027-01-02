@@ -3,7 +3,7 @@ import { CodeDirectory } from "@/app/components/code-directory";
 import { getAllCodes, getCategories } from "@/lib/obd";
 
 export const metadata: Metadata = {
-  title: "أكواد أعطال السيارات OBD2 بالعربية",
+  title: { absolute: "ArabOBD | أكواد أعطال السيارات OBD2 بالعربية" },
   description: "ابحث عن كود عطل سيارتك OBD2 وتعرّف على معناه وأسبابه وأعراضه وخطوات التشخيص.",
 };
 
